@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-display: "Space Grotesk", "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+  --color-canvas: #050b16;
+  --color-navy: #07111f;
+  --color-surface: #0d192c;
+  --color-surface-elevated: #13233d;
+  --color-cyan-glow: #38e2f8;
+  --color-indigo-glow: #7c5cff;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    background-color: #050b16;
+    color: #f4f7ff;
+    font-family: var(--font-sans);
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+      radial-gradient(65rem 34rem at 92% -6rem, rgba(108, 72, 232, 0.22) 0%, transparent 60%),
+      radial-gradient(50rem 30rem at -6rem 10rem, rgba(31, 189, 224, 0.16) 0%, transparent 62%),
+      #050b16;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background: #38e2f8;
+    color: #04121c;
+  }
+
+  :focus-visible {
+    outline: 2px solid #38e2f8;
+    outline-offset: 3px;
+  }
+}
+
+.text-gradient {
+  background: linear-gradient(105deg, #5ce4f6 8%, #8f7dff 55%, #d6bfff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.tv-focus-ring {
+  box-shadow:
+    0 0 0 2.5px #38e2f8,
+    0 0 24px rgba(56, 226, 248, 0.42);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
