@@ -1,5 +1,6 @@
 import { Navbar } from './components/Navbar'
 import { Footer } from './components/Footer'
+import { Analytics } from '@vercel/analytics/react'
 
 const SECTIONS = [
   { id: 'information-we-process', label: 'Information we process' },
@@ -178,6 +179,7 @@ export function PrivacyApp() {
       </main>
 
       <Footer currentPage="privacy" />
+      <Analytics />
     </div>
   )
 }
