@@ -12,6 +12,7 @@ export function Navbar({ currentPage = 'home' }: NavbarProps) {
   const navLinks = [
     { label: 'Features', href: `${prefix}#features` },
     { label: 'Experience', href: `${prefix}#experience` },
+    { label: 'Screenshots', href: `${prefix}#screenshots` },
     { label: 'Set up', href: `${prefix}#setup` },
     { label: 'FAQ', href: `${prefix}#support` },
     { label: 'Privacy', href: '/privacy/', active: currentPage === 'privacy' },

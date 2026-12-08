@@ -1,1 +1,1 @@
-{"root":["./src/app.tsx","./src/privacyapp.tsx","./src/main.tsx","./src/privacy.tsx","./src/components/bigscreenpreview.tsx","./src/components/experienceshowcase.tsx","./src/components/footer.tsx","./src/components/navbar.tsx"],"version":"5.9.3"}
+{"root":["./src/app.tsx","./src/privacyapp.tsx","./src/main.tsx","./src/privacy.tsx","./src/components/bigscreenpreview.tsx","./src/components/experienceshowcase.tsx","./src/components/footer.tsx","./src/components/navbar.tsx","./src/components/screenshotgallery.tsx","./src/data/screenshots.ts"],"version":"5.9.3"}

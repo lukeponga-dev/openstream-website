@@ -18,6 +18,8 @@ import { Navbar } from './components/Navbar'
 import { Footer } from './components/Footer'
 import { BigScreenPreview } from './components/BigScreenPreview'
 import { ExperienceShowcase } from './components/ExperienceShowcase'
+import { ScreenshotGallery } from './components/ScreenshotGallery'
+import type { AppScreenshot } from './data/screenshots'
 
 const FAQS = [
   {
@@ -45,6 +47,7 @@ const FAQS = [
 export function App() {
   const [openFaq, setOpenFaq] = useState<number | null>(0)
   const [copiedEmail, setCopiedEmail] = useState(false)
+  const [lightboxShot, setLightboxShot] = useState<AppScreenshot | null>(null)
 
   const handleCopyEmail = async () => {
     try {
@@ -104,11 +107,11 @@ export function App() {
               </div>
 
               <p className="mt-6 max-w-lg text-xs leading-relaxed text-slate-400">
-                Open Stream does not host video. It discovers and plays streams from compatible providers that you configure. Published by Kiwi Cloud, New Zealand.
+                All Your Streams. One Place. Open Stream does not host video — it discovers and plays streams from compatible providers that you configure.
               </p>
             </div>
 
-            <BigScreenPreview />
+            <BigScreenPreview onOpenLightbox={setLightboxShot} />
           </div>
         </section>
 
@@ -220,7 +223,10 @@ export function App() {
         </section>
 
         {/* INTERACTIVE EXPERIENCE WALKTHROUGH */}
-        <ExperienceShowcase />
+        <ExperienceShowcase onOpenLightbox={setLightboxShot} />
+
+        {/* SCREENSHOTS GALLERY */}
+        <ScreenshotGallery lightboxShot={lightboxShot} onSelectShot={setLightboxShot} />
 
         {/* SETUP & AVAILABILITY SECTION */}
         <section id="setup" className="py-20 sm:py-24">
