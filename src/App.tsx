@@ -20,6 +20,7 @@ import { BigScreenPreview } from './components/BigScreenPreview'
 import { ExperienceShowcase } from './components/ExperienceShowcase'
 import { ScreenshotGallery } from './components/ScreenshotGallery'
 import type { AppScreenshot } from './data/screenshots'
+import { Analytics } from '@vercel/analytics/react'
 
 const FAQS = [
   {
@@ -341,9 +342,8 @@ export function App() {
                     >
                       <span>{faq.q}</span>
                       <ChevronDown
-                        className={`h-5 w-5 shrink-0 text-cyan-300 transition-transform duration-200 ${
-                          isOpen ? 'rotate-180' : ''
-                        }`}
+                        className={`h-5 w-5 shrink-0 text-cyan-300 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''
+                          }`}
                       />
                     </button>
                     {isOpen && (
@@ -360,6 +360,7 @@ export function App() {
       </main>
 
       <Footer currentPage="home" />
+      <Analytics />
     </div>
   )
 }
