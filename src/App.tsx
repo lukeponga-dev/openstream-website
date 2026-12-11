@@ -1,10 +1,10 @@
 import { useState } from 'react'
 import {
-  ArrowRight,
   Check,
   ChevronDown,
   Clock,
   Copy,
+  ExternalLink,
   Gamepad2,
   Lock,
   Mail,
@@ -20,6 +20,7 @@ import { BigScreenPreview } from './components/BigScreenPreview'
 import { ExperienceShowcase } from './components/ExperienceShowcase'
 import { ScreenshotGallery } from './components/ScreenshotGallery'
 import type { AppScreenshot } from './data/screenshots'
+import { MICROSOFT_STORE_URL } from './data/store'
 import { Analytics } from '@vercel/analytics/react'
 
 const FAQS = [
@@ -93,11 +94,11 @@ export function App() {
 
               <div className="mt-8 flex flex-wrap items-center gap-3.5">
                 <a
-                  href="#setup"
+                  href={MICROSOFT_STORE_URL}
                   className="inline-flex items-center gap-2 rounded-xl bg-cyan-300 px-5 py-3 text-sm font-bold text-slate-950 shadow-[0_0_25px_rgba(56,226,248,0.25)] transition hover:bg-cyan-200 no-underline"
                 >
-                  Get started
-                  <ArrowRight className="h-4 w-4" />
+                  View on Microsoft Store
+                  <ExternalLink aria-hidden="true" className="h-4 w-4" />
                 </a>
                 <a
                   href="#features"
@@ -240,16 +241,16 @@ export function App() {
                 Up and running in three steps.
               </h2>
               <p className="mt-4 text-base leading-relaxed text-slate-300">
-                Open Stream is in active development by <strong className="text-white">Kiwi Cloud</strong>. Get in touch for current availability, testing builds, or installation support on Windows and Xbox.
+                Check the Microsoft Store listing for availability on your device. For help installing Open Stream, contact Kiwi Cloud.
               </p>
 
               <div className="mt-7 flex flex-wrap items-center gap-3">
                 <a
-                  href="mailto:contact@kiwicloud.onmicrosoft.com?subject=Open%20Stream%20availability"
+                  href={MICROSOFT_STORE_URL}
                   className="inline-flex items-center gap-2 rounded-xl bg-cyan-300 px-5 py-3 text-sm font-bold text-slate-950 transition hover:bg-cyan-200 no-underline"
                 >
-                  <Mail className="h-4 w-4" />
-                  Ask about availability
+                  View on Microsoft Store
+                  <ExternalLink aria-hidden="true" className="h-4 w-4" />
                 </a>
 
                 <button
@@ -265,7 +266,7 @@ export function App() {
                   ) : (
                     <>
                       <Copy className="h-4 w-4 text-slate-400" />
-                      Copy email
+                      Copy support email
                     </>
                   )}
                 </button>
@@ -276,8 +277,8 @@ export function App() {
               {[
                 {
                   step: '1',
-                  title: 'Open the app',
-                  body: 'Launch Open Stream on your Windows PC or Xbox console and head to Profile.',
+                  title: 'Install and open the app',
+                  body: 'Install Open Stream from the Microsoft Store on a supported device, then launch the app and head to Profile.',
                 },
                 {
                   step: '2',

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Menu, X } from 'lucide-react'
+import { MICROSOFT_STORE_URL } from '../data/store'
 
 interface NavbarProps {
   currentPage?: 'home' | 'privacy'
@@ -62,10 +63,10 @@ export function Navbar({ currentPage = 'home' }: NavbarProps) {
 
         <div className="hidden items-center gap-3 md:flex">
           <a
-            href={`${prefix}#setup`}
+            href={MICROSOFT_STORE_URL}
             className="inline-flex items-center justify-center rounded-lg bg-cyan-300 px-4 py-2 text-sm font-semibold text-slate-950 transition hover:bg-cyan-200 no-underline"
           >
-            Get started
+            Get the app
           </a>
         </div>
 
@@ -99,11 +100,11 @@ export function Navbar({ currentPage = 'home' }: NavbarProps) {
               </a>
             ))}
             <a
-              href={`${prefix}#setup`}
+              href={MICROSOFT_STORE_URL}
               onClick={() => setMobileOpen(false)}
               className="mt-1 inline-flex items-center justify-center rounded-lg bg-cyan-300 px-4 py-2.5 text-sm font-semibold text-slate-950 no-underline"
             >
-              Get started
+              Get the app
             </a>
           </nav>
         </div>
