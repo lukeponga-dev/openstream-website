@@ -11,11 +11,11 @@ export function Navbar({ currentPage = 'home' }: NavbarProps) {
   const prefix = currentPage === 'privacy' ? '/' : ''
 
   const navLinks = [
+    { label: 'Install', href: `${prefix}#setup` },
     { label: 'Features', href: `${prefix}#features` },
-    { label: 'Experience', href: `${prefix}#experience` },
     { label: 'Screenshots', href: `${prefix}#screenshots` },
-    { label: 'Set up', href: `${prefix}#setup` },
-    { label: 'FAQ', href: `${prefix}#support` },
+    { label: 'Playback', href: `${prefix}#playback` },
+    { label: 'Support', href: `${prefix}#support` },
     { label: 'Privacy', href: '/privacy/', active: currentPage === 'privacy' },
   ]
 
@@ -44,7 +44,7 @@ export function Navbar({ currentPage = 'home' }: NavbarProps) {
           </span>
         </a>
 
-        <nav aria-label="Main navigation" className="hidden items-center gap-7 md:flex">
+        <nav aria-label="Main navigation" className="hidden items-center gap-5 lg:flex">
           {navLinks.map((link) => (
             <a
               key={link.label}
@@ -61,7 +61,7 @@ export function Navbar({ currentPage = 'home' }: NavbarProps) {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-3 md:flex">
+        <div className="hidden items-center gap-3 lg:flex">
           <a
             href={MICROSOFT_STORE_URL}
             className="inline-flex items-center justify-center rounded-lg bg-cyan-300 px-4 py-2 text-sm font-semibold text-slate-950 transition hover:bg-cyan-200 no-underline"
@@ -74,15 +74,16 @@ export function Navbar({ currentPage = 'home' }: NavbarProps) {
           type="button"
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-expanded={mobileOpen}
+          aria-controls="mobile-navigation"
           aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          className="inline-flex items-center justify-center rounded-lg border border-slate-700/80 bg-slate-900/80 p-2 text-slate-200 transition hover:border-cyan-400/60 hover:text-white md:hidden"
+          className="inline-flex items-center justify-center rounded-lg border border-slate-700/80 bg-slate-900/80 p-2 text-slate-200 transition hover:border-cyan-400/60 hover:text-white lg:hidden"
         >
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
       </div>
 
       {mobileOpen && (
-        <div className="border-t border-slate-800/80 bg-[#07111f]/95 px-5 py-4 md:hidden">
+        <div id="mobile-navigation" className="border-t border-slate-800/80 bg-[#07111f]/95 px-5 py-4 lg:hidden">
           <nav aria-label="Mobile navigation" className="flex flex-col gap-3">
             {navLinks.map((link) => (
               <a

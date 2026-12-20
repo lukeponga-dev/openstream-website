@@ -56,7 +56,7 @@ export function ScreenshotGallery({ lightboxShot, onSelectShot }: ScreenshotGall
               Inside Open Stream
             </h2>
             <p className="mt-3 text-base leading-relaxed text-slate-300">
-              Explore every screen of the Windows and Xbox app—from discovery rows and add-on management to full-screen controller playback.
+              Explore screenshots of the app interface, from discovery and add-on management to playback. Screens may vary by version and device.
             </p>
           </div>
 

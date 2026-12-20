@@ -53,7 +53,7 @@ export const APP_SCREENSHOTS: AppScreenshot[] = [
     src: '/images/screen-player-opening.jpg',
     label: 'Opening',
     title: 'Controller Playback Overlay',
-    caption: 'Fast stream handoff with Xbox controller hints for audio, subtitles, and speed.',
+    caption: 'Playback opening screen with controller hints for audio, subtitles, and speed.',
     category: 'Playback',
   },
   {
@@ -61,7 +61,7 @@ export const APP_SCREENSHOTS: AppScreenshot[] = [
     src: '/images/screen-library.png',
     label: 'Library',
     title: 'Local Library',
-    caption: 'Save favourite movies and series locally on your Windows PC or Xbox.',
+    caption: 'Browse saved movies and series in the library.',
     category: 'Browse',
   },
   {
