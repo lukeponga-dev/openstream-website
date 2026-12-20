@@ -10,6 +10,8 @@ import {
   Mail,
   Mic,
   Monitor,
+  Server,
+  Play,
   Plug,
   Sparkles,
   Tv,
@@ -23,6 +25,10 @@ import type { AppScreenshot } from './data/screenshots'
 import { MICROSOFT_STORE_URL } from './data/store'
 import { Analytics } from '@vercel/analytics/react'
 
+// Keep public help aligned with the app repository documentation.
+const DOCS_URL = 'https://github.com/lukeponga-dev/Open-Stream/wiki'
+const TROUBLESHOOTING_URL = 'https://github.com/lukeponga-dev/Open-Stream/blob/master/docs/wiki/troubleshooting.md'
+
 const FAQS = [
   {
     q: 'Do I need a separate Open Stream account?',
@@ -31,6 +37,14 @@ const FAQS = [
   {
     q: 'Why can’t I find a stream for a title?',
     a: 'Stream results depend on your configured providers, your network connection, and supported playback formats. Try checking your provider settings or syncing your add-ons again from Profile.',
+  },
+  {
+    q: 'The playback server cannot connect. What should I do?',
+    a: 'Open Settings > Playback server. If you use a remote server, check that your device can reach its address, then select Use remote server to validate the connection. The default server may require access to a private network; Xbox does not automatically test it at launch. A supported direct HTTP(S) source does not need the torrent server.',
+  },
+  {
+    q: 'Why does a stream buffer and then fail?',
+    a: 'Check the preparation stage and error shown by the player. The source may be unavailable, too slow for its bitrate, or use an unsupported format. Retry a different authorised source and check your network, server connection or available local storage as appropriate.',
   },
   {
     q: 'Does Open Stream host or store video content?',
@@ -88,7 +102,7 @@ export function App() {
               </h1>
 
               <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
-                Browse movies and TV, discover streams from compatible providers, and pick up right where you left off.{' '}
+                Browse movies and TV, discover streams from your configured providers, and watch supported media on your big screen.{' '}
                 <strong className="font-semibold text-white">Open Stream</strong> is a dedicated media client built for your controller and living room.
               </p>
 
@@ -101,19 +115,97 @@ export function App() {
                   <ExternalLink aria-hidden="true" className="h-4 w-4" />
                 </a>
                 <a
-                  href="#features"
+                  href="#setup"
                   className="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900/80 px-5 py-3 text-sm font-semibold text-slate-100 transition hover:border-cyan-400/60 hover:bg-slate-800 no-underline"
                 >
-                  Explore features
+                  Installation guide
                 </a>
               </div>
 
               <p className="mt-6 max-w-lg text-xs leading-relaxed text-slate-400">
-                All Your Streams. One Place. Open Stream does not host video — it discovers and plays streams from compatible providers that you configure.
+                Open Stream is an independent media client, not a streaming subscription. It does not host or supply video content.
               </p>
             </div>
 
             <BigScreenPreview onOpenLightbox={setLightboxShot} />
+          </div>
+        </section>
+
+        {/* SETUP & AVAILABILITY SECTION */}
+        <section id="setup" className="py-20 sm:py-24">
+          <div className="mx-auto grid max-w-6xl gap-12 px-5 sm:px-6 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-cyan-300">
+                Set up &amp; Availability
+              </p>
+              <h2 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+                Up and running in three steps.
+              </h2>
+              <p className="mt-4 text-base leading-relaxed text-slate-300">
+                On Xbox or Windows, open the Microsoft Store and find Open Stream by Kiwi Cloud, or follow the listing below. Check the supported devices and availability before installing.
+              </p>
+
+              <div className="mt-7 flex flex-wrap items-center gap-3">
+                <a
+                  href={MICROSOFT_STORE_URL}
+                  className="inline-flex items-center gap-2 rounded-xl bg-cyan-300 px-5 py-3 text-sm font-bold text-slate-950 transition hover:bg-cyan-200 no-underline"
+                >
+                  View on Microsoft Store
+                  <ExternalLink aria-hidden="true" className="h-4 w-4" />
+                </a>
+
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  className="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900/90 px-4 py-3 text-sm font-semibold text-slate-200 transition hover:border-cyan-400/60 hover:text-white"
+                >
+                  {copiedEmail ? (
+                    <>
+                      <Check className="h-4 w-4 text-emerald-400" />
+                      Copied email
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="h-4 w-4 text-slate-400" />
+                      Copy support email
+                    </>
+                  )}
+                </button>
+              </div>
+            </div>
+
+            <ol className="space-y-4">
+              {[
+                {
+                  step: '1',
+                  title: 'Install and open the app',
+                  body: 'Open the Microsoft Store listing, install on a supported device if available, then launch Open Stream and head to Profile.',
+                },
+                {
+                  step: '2',
+                  title: 'Connect your providers',
+                  body: 'Sign in with your Stremio account to sync your add-ons automatically, or configure compatible providers manually.',
+                },
+                {
+                  step: '3',
+                  title: 'Choose a title & play',
+                  body: 'Browse or search for a title, select an episode if needed, and choose an available authorised stream. See the playback options below if you need to configure a server.',
+                },
+              ].map((item) => (
+                <li
+                  key={item.step}
+                  className="flex gap-4 rounded-2xl border border-slate-800 bg-slate-900/65 p-5"
+                >
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-cyan-400/40 bg-cyan-400/15 text-sm font-bold text-cyan-300">
+                    {item.step}
+                  </span>
+                  <div>
+                    <h3 className="text-lg font-bold text-white">{item.title}</h3>
+                    <p className="mt-1 text-sm leading-relaxed text-slate-300">{item.body}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
           </div>
         </section>
 
@@ -128,7 +220,7 @@ export function App() {
                 From discovery to playback without leaving the couch.
               </h2>
               <p className="mt-3 text-base leading-relaxed text-slate-300">
-                Clean catalogue browsing, add-on syncing, saved progress, and native playback engineered for Windows and Xbox.
+                Catalogue browsing, account and add-on syncing, saved progress, and native playback designed for Windows and Xbox. Availability and behaviour depend on your installed version and device.
               </p>
             </div>
 
@@ -141,7 +233,7 @@ export function App() {
                   </div>
                   <h3 className="mt-5 text-xl font-bold text-white">Find something to watch</h3>
                   <p className="mt-2 text-sm leading-relaxed text-slate-300">
-                    Browse movie and TV catalogues, search titles instantly, and pick any season or episode from the details view.
+                    Browse movie and TV catalogues, search for titles, and select available seasons and episodes from the details view.
                   </p>
                 </div>
                 <div className="mt-6 grid grid-cols-4 gap-2 pt-2" aria-hidden="true">
@@ -203,7 +295,7 @@ export function App() {
                 </div>
                 <h3 className="mt-5 text-xl font-bold text-white">Navigate with a controller</h3>
                 <p className="mt-2 text-sm leading-relaxed text-slate-300">
-                  Move smoothly across horizontal content rows with Xbox-friendly spatial focus highlights and clear visual feedback.
+                  Navigate horizontal content rows using controller-friendly spatial focus highlights and clear visual feedback.
                 </p>
                 <div className="mt-5 grid grid-cols-3 gap-2 text-center">
                   <div className="rounded-xl border border-slate-700/80 bg-slate-950/70 px-2 py-2.5">
@@ -230,81 +322,35 @@ export function App() {
         {/* SCREENSHOTS GALLERY */}
         <ScreenshotGallery lightboxShot={lightboxShot} onSelectShot={setLightboxShot} />
 
-        {/* SETUP & AVAILABILITY SECTION */}
-        <section id="setup" className="py-20 sm:py-24">
-          <div className="mx-auto grid max-w-6xl gap-12 px-5 sm:px-6 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-cyan-300">
-                Set up &amp; Availability
-              </p>
-              <h2 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-                Up and running in three steps.
-              </h2>
-              <p className="mt-4 text-base leading-relaxed text-slate-300">
-                Check the Microsoft Store listing for availability on your device. For help installing Open Stream, contact Kiwi Cloud.
-              </p>
-
-              <div className="mt-7 flex flex-wrap items-center gap-3">
-                <a
-                  href={MICROSOFT_STORE_URL}
-                  className="inline-flex items-center gap-2 rounded-xl bg-cyan-300 px-5 py-3 text-sm font-bold text-slate-950 transition hover:bg-cyan-200 no-underline"
-                >
-                  View on Microsoft Store
-                  <ExternalLink aria-hidden="true" className="h-4 w-4" />
-                </a>
-
-                <button
-                  type="button"
-                  onClick={handleCopyEmail}
-                  className="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900/90 px-4 py-3 text-sm font-semibold text-slate-200 transition hover:border-cyan-400/60 hover:text-white"
-                >
-                  {copiedEmail ? (
-                    <>
-                      <Check className="h-4 w-4 text-emerald-400" />
-                      Copied email
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="h-4 w-4 text-slate-400" />
-                      Copy support email
-                    </>
-                  )}
-                </button>
-              </div>
-            </div>
-
-            <ol className="space-y-4">
+        {/* Playback modes are documented in the app repository, not guaranteed on every device. */}
+        <section id="playback" className="border-t border-slate-800/80 py-16 sm:py-20">
+          <div className="mx-auto max-w-6xl px-5 sm:px-6">
+            <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">Playback options</h2>
+            <p className="mt-3 max-w-2xl text-base leading-relaxed text-slate-300">
+              Open Settings &gt; Playback server to configure torrent playback. Supported direct media does not require a torrent server.
+            </p>
+            <div className="mt-8 grid gap-4 md:grid-cols-3">
               {[
-                {
-                  step: '1',
-                  title: 'Install and open the app',
-                  body: 'Install Open Stream from the Microsoft Store on a supported device, then launch the app and head to Profile.',
-                },
-                {
-                  step: '2',
-                  title: 'Connect your providers',
-                  body: 'Sign in with your Stremio account to sync your add-ons automatically, or configure compatible providers manually.',
-                },
-                {
-                  step: '3',
-                  title: 'Choose a title & play',
-                  body: 'Browse catalogues or search, select your title or episode, and pick an available stream.',
-                },
-              ].map((item) => (
-                <li
-                  key={item.step}
-                  className="flex gap-4 rounded-2xl border border-slate-800 bg-slate-900/65 p-5"
-                >
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-cyan-400/40 bg-cyan-400/15 text-sm font-bold text-cyan-300">
-                    {item.step}
-                  </span>
-                  <div>
-                    <h3 className="text-lg font-bold text-white">{item.title}</h3>
-                    <p className="mt-1 text-sm leading-relaxed text-slate-300">{item.body}</p>
-                  </div>
-                </li>
+                { icon: Play, title: 'Direct media', body: 'Open a compatible HTTP(S) media source directly in the native player.' },
+                { icon: Server, title: 'Remote server', body: 'Use remote server to test and activate a trusted compatible playback service reachable from your device.' },
+                { icon: Monitor, title: 'On-device mode', body: 'Play on this device uses the embedded engine for authorised torrent media. Availability depends on your app version and hardware.' },
+              ].map(({ icon: Icon, title, body }) => (
+                <article key={title} className="rounded-2xl border border-slate-800 bg-slate-900/65 p-6">
+                  <Icon aria-hidden="true" className="h-6 w-6 text-cyan-300" />
+                  <h3 className="mt-4 text-lg font-bold text-white">{title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-300">{body}</p>
+                </article>
               ))}
-            </ol>
+            </div>
+            <aside className="mt-6 rounded-2xl border border-slate-700 bg-slate-900/60 p-5 sm:p-6">
+              <h3 className="font-semibold text-white">Project verification status</h3>
+              <p className="mt-2 text-sm leading-relaxed text-slate-300">
+                The current app repository reports a passing Windows x64 compile check and managed regression checks on 20 December 2026. Physical Xbox playback and current Microsoft Store certification still require verification. Screenshots show the app interface, not a guarantee that every provider or format will play.
+              </p>
+              <a href="https://github.com/lukeponga-dev/Open-Stream/blob/master/docs/wiki/testing.md" className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-cyan-300 hover:text-cyan-200">
+                Read the verification record <ExternalLink aria-hidden="true" className="h-4 w-4" />
+              </a>
+            </aside>
           </div>
         </section>
 
@@ -319,7 +365,7 @@ export function App() {
                 Common questions
               </h2>
               <p className="mt-3 text-base leading-relaxed text-slate-300">
-                Have a question about provider setup, compatibility, or feedback? Reach out directly to Kiwi Cloud.
+                Find help for installation, account setup and playback. If an issue persists, contact Kiwi Cloud with your device, app version and error message. Do not include account credentials or private provider URLs.
               </p>
               <a
                 href="mailto:contact@kiwicloud.onmicrosoft.com?subject=Open%20Stream%20support"
@@ -328,6 +374,10 @@ export function App() {
                 <Mail className="h-4 w-4" />
                 contact@kiwicloud.onmicrosoft.com
               </a>
+              <div className="mt-5 flex flex-col items-start gap-3">
+                <a href={DOCS_URL} className="inline-flex items-center gap-2 text-sm font-semibold text-cyan-300 hover:text-cyan-200">Documentation <ExternalLink aria-hidden="true" className="h-4 w-4" /></a>
+                <a href={TROUBLESHOOTING_URL} className="inline-flex items-center gap-2 text-sm font-semibold text-cyan-300 hover:text-cyan-200">Troubleshooting guide <ExternalLink aria-hidden="true" className="h-4 w-4" /></a>
+              </div>
             </div>
 
             <div className="divide-y divide-slate-800 rounded-2xl border border-slate-800 bg-slate-900/60 px-6">
@@ -338,6 +388,7 @@ export function App() {
                     <button
                       type="button"
                       aria-expanded={isOpen}
+                      aria-controls={`faq-answer-${index}`}
                       onClick={() => setOpenFaq(isOpen ? null : index)}
                       className="flex w-full items-center justify-between gap-4 py-4 text-left text-base font-semibold text-white transition hover:text-cyan-200"
                     >
@@ -347,11 +398,9 @@ export function App() {
                           }`}
                       />
                     </button>
-                    {isOpen && (
-                      <p className="pb-5 text-sm leading-relaxed text-slate-300">
-                        {faq.a}
-                      </p>
-                    )}
+                    <p id={`faq-answer-${index}`} hidden={!isOpen} className="pb-5 text-sm leading-relaxed text-slate-300">
+                      {faq.a}
+                    </p>
                   </div>
                 )
               })}

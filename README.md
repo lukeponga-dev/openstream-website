@@ -17,7 +17,7 @@ The official marketing website and privacy policy for **Open Stream** — a cont
   - Feature highlights grid (discovery, add-on syncing, Continue Watching, optional Windows voice search, Windows Credential Locker storage, controller-first navigation)
   - Interactive experience walkthrough (`ExperienceShowcase`)
   - Filterable screenshot gallery with lightbox (`ScreenshotGallery`)
-  - Setup guide & FAQ accordion
+  - Prominent installation guide, documented playback modes, verification status, troubleshooting links & FAQ accordion
 - **Privacy Policy (`/privacy/` — `privacy/index.html`)**:
   - Dedicated privacy policy page rendered via `PrivacyApp`
 

@@ -32,7 +32,7 @@ const STEPS: ShowcaseStep[] = [
     badge: '02 · Providers & Streams',
     title: 'Sync Stremio add-ons & pick streams',
     description:
-      'Manage installed providers, import manifests, or sign in with your Stremio account to sync your add-ons—then pick any quality or format right from the title details view.',
+      'Manage installed providers, import manifests, or sign in with your Stremio account to sync your add-ons—then choose from the available sources in the title details view.',
     highlights: [
       'Automatic add-on sync or manual manifest import',
       'Direct & server-backed stream options side by side',
@@ -76,7 +76,7 @@ export function ExperienceShowcase({ onOpenLightbox }: ExperienceShowcaseProps) 
             Designed for the couch, not the desktop.
           </h2>
           <p className="mt-3 text-base leading-relaxed text-slate-300">
-            Every screen in Open Stream is tuned for big displays, clear focus states, and effortless controller navigation from start to finish.
+            Explore the app's browsing, provider selection and playback interfaces, designed for big displays and controller navigation.
           </p>
         </div>
 
