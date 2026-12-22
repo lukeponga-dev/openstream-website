@@ -72,8 +72,8 @@ export function ScreenshotGallery({ lightboxShot, onSelectShot }: ScreenshotGall
                   onClick={() => setFilter(category)}
                   className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
                     active
-                      ? 'bg-cyan-300 text-slate-950'
-                      : 'border border-slate-800 bg-slate-900/80 text-slate-300 hover:border-slate-700 hover:text-white'
+                      ? 'bg-[#66e5e5] text-[#102124]'
+                      : 'border border-[#34464b] bg-[#132025] text-slate-300 hover:border-[#60787c] hover:text-white'
                   }`}
                 >
                   {category}
@@ -89,16 +89,16 @@ export function ScreenshotGallery({ lightboxShot, onSelectShot }: ScreenshotGall
               key={shot.id}
               type="button"
               onClick={() => onSelectShot(shot)}
-              className="group flex flex-col overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/70 text-left transition hover:border-cyan-400/50 hover:bg-slate-900"
+              className="group flex flex-col overflow-hidden rounded-xl border border-[#26343a] bg-[#10191d] text-left transition hover:border-[#66e5e5]/60 hover:bg-[#142328]"
             >
               <div className="relative aspect-video w-full overflow-hidden border-b border-slate-800 bg-[#050b16]">
                 <img
                   src={shot.src}
                   alt={`Open Stream — ${shot.title}`}
                   loading="lazy"
-                  className="h-full w-full object-cover object-top transition duration-300 group-hover:scale-[1.03]"
+                  className="h-full w-full object-contain transition duration-300 group-hover:scale-[1.025]"
                 />
-                <span className="absolute right-3 bottom-3 inline-flex items-center gap-1 rounded-full border border-white/15 bg-slate-950/80 px-2.5 py-1 text-[11px] font-medium text-white opacity-0 backdrop-blur transition group-hover:opacity-100">
+                <span className="absolute right-3 bottom-3 inline-flex items-center gap-1 rounded-full border border-white/15 bg-slate-950/80 px-2.5 py-1 text-[11px] font-medium text-white opacity-0 backdrop-blur transition group-hover:opacity-100 group-focus-visible:opacity-100">
                   <Expand className="h-3 w-3 text-cyan-300" />
                   Inspect
                 </span>

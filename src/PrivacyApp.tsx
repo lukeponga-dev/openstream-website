@@ -23,12 +23,12 @@ export function PrivacyApp() {
       <Navbar currentPage="privacy" />
 
       <main id="main" className="flex-1">
-        <div className="border-b border-slate-800/80 bg-[radial-gradient(ellipse_at_85%_5%,rgba(80,68,168,0.28),transparent_62%)] py-12 sm:py-16">
+        <div className="border-b border-[#26343a] bg-[radial-gradient(ellipse_at_85%_5%,rgba(39,119,121,0.28),transparent_62%)] py-12 sm:py-16">
           <div className="mx-auto max-w-6xl px-5 sm:px-6">
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-cyan-300">
               Kiwi Cloud · New Zealand
             </p>
-            <h1 className="mt-3 text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
+            <h1 className="mt-3 font-display text-4xl font-bold tracking-tight text-white sm:text-5xl">
               Privacy policy
             </h1>
             <p className="mt-3 text-sm text-slate-300">

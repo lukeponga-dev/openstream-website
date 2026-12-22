@@ -16,7 +16,7 @@ interface ShowcaseStep {
 const STEPS: ShowcaseStep[] = [
   {
     key: 'discover',
-    badge: '01 · Discover',
+    badge: 'Discover',
     title: 'Browse catalogues & search titles',
     description:
       'Explore movies and TV series in crisp horizontal rows and grids built for 10-foot viewing. Search by keyboard, controller, or optional Windows voice search.',
@@ -29,7 +29,7 @@ const STEPS: ShowcaseStep[] = [
   },
   {
     key: 'streams',
-    badge: '02 · Providers & Streams',
+    badge: 'Providers & Streams',
     title: 'Sync Stremio add-ons & pick streams',
     description:
       'Manage installed providers, import manifests, or sign in with your Stremio account to sync your add-ons—then choose from the available sources in the title details view.',
@@ -42,7 +42,7 @@ const STEPS: ShowcaseStep[] = [
   },
   {
     key: 'playback',
-    badge: '03 · Playback',
+    badge: 'Playback',
     title: 'Native playback with controller HUD',
     description:
       'Launch into full-screen playback with a clean controller overlay for audio tracks, subtitles, playback speed, and quick return to stream sources.',
@@ -73,7 +73,7 @@ export function ExperienceShowcase({ onOpenLightbox }: ExperienceShowcaseProps) 
             The Experience
           </p>
           <h2 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-            Designed for the couch, not the desktop.
+            From discovery to playback.
           </h2>
           <p className="mt-3 text-base leading-relaxed text-slate-300">
             Explore the app's browsing, provider selection and playback interfaces, designed for big displays and controller navigation.
@@ -94,8 +94,8 @@ export function ExperienceShowcase({ onOpenLightbox }: ExperienceShowcaseProps) 
                   onClick={() => setActiveKey(step.key)}
                   className={`w-full rounded-2xl border p-5 text-left transition-all ${
                     isSelected
-                      ? 'border-cyan-400/60 bg-slate-900/95 shadow-[0_0_30px_rgba(56,226,248,0.12)]'
-                      : 'border-slate-800/90 bg-slate-900/40 hover:border-slate-700 hover:bg-slate-900/70'
+                      ? 'border-[#66e5e5]/70 bg-[#17282d]'
+                      : 'border-[#34464b] bg-[#121d21] hover:border-[#60787c] hover:bg-[#18282c]'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-3">
@@ -133,7 +133,7 @@ export function ExperienceShowcase({ onOpenLightbox }: ExperienceShowcaseProps) 
           </div>
 
           {/* Real App Screenshot Preview */}
-          <div className="relative rounded-2xl border border-slate-700/70 bg-gradient-to-b from-slate-900 to-[#060c17] p-4 shadow-2xl sm:p-5">
+          <div className="relative rounded-2xl border border-[#3d565d] bg-[#0b1418] p-4 shadow-2xl sm:p-5">
             <div className="mb-3.5 flex items-center justify-between border-b border-slate-800 pb-3">
               <div className="flex items-center gap-2 text-xs font-semibold text-slate-300">
                 <Tv className="h-4 w-4 text-cyan-300" />
@@ -155,7 +155,7 @@ export function ExperienceShowcase({ onOpenLightbox }: ExperienceShowcaseProps) 
               <img
                 src={activeShot.src}
                 alt={`Open Stream — ${activeShot.title}`}
-                className="aspect-video w-full object-cover object-top"
+                className="aspect-video w-full object-contain"
               />
             </div>
 

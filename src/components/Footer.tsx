@@ -6,8 +6,8 @@ export function Footer({ currentPage = 'home' }: FooterProps) {
   const prefix = currentPage === 'privacy' ? '/' : ''
 
   return (
-    <footer className="border-t border-slate-800/80 bg-[#040912]">
-      <div className="mx-auto flex max-w-6xl flex-col gap-6 px-5 py-10 sm:px-6 md:flex-row md:items-center md:justify-between">
+    <footer className="border-t border-[#26343a] bg-[#0b1013]">
+      <div className="site-container flex flex-col gap-6 py-10 md:flex-row md:items-center md:justify-between">
         <div className="space-y-2">
           <div className="flex items-center gap-2.5">
             <img
@@ -18,7 +18,7 @@ export function Footer({ currentPage = 'home' }: FooterProps) {
               className="h-6.5 w-6.5 rounded-md"
             />
             <span className="text-base font-bold tracking-tight text-white">
-              Open <span className="text-cyan-300">Stream</span>
+              Open <span className="text-[#66e5e5]">Stream</span>
             </span>
           </div>
           <p className="max-w-xl text-sm leading-relaxed text-slate-400">

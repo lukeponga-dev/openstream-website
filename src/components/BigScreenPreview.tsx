@@ -19,28 +19,35 @@ export function BigScreenPreview({ onOpenLightbox }: BigScreenPreviewProps) {
   }
 
   return (
-    <div className="relative">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -inset-4 rounded-3xl bg-gradient-to-tr from-cyan-400/20 via-indigo-500/15 to-purple-500/20 blur-2xl"
-      />
-
-      {/* Screen Switcher Tabs */}
-      <div className="relative mb-3 flex flex-wrap items-center justify-between gap-2">
-        <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="App screen preview">
+    <div className="relative rounded-2xl border border-[#496069] bg-[#0c1418] p-2.5 shadow-[0_32px_60px_#0008] sm:p-3">
+      <div className="flex items-center justify-between gap-2 px-2 pb-3 pt-1">
+        <div className="flex items-center gap-2 text-xs font-semibold text-slate-300">
+          <span className="h-2 w-2 rounded-full bg-[#66e5e5]" />
+          Open Stream preview
+        </div>
+        {onOpenLightbox && (
+          <button type="button" onClick={() => onOpenLightbox(active)} aria-label={`Expand ${active.title}`} className="inline-flex items-center gap-1.5 text-xs text-slate-400 transition hover:text-white">
+            <Expand className="h-3.5 w-3.5" /> Full view
+          </button>
+        )}
+      </div>
+      <div className="overflow-hidden rounded-lg border border-[#26373e] bg-[#101821]">
+        <img src={active.src} alt={`Open Stream — ${active.title}`} className="aspect-video w-full object-contain" />
+      </div>
+      <div className="flex flex-wrap items-center justify-between gap-3 px-1 pb-1 pt-3">
+        <div className="flex flex-wrap gap-1" aria-label="App screen preview">
           {HERO_SCREENS.map((screen, idx) => {
             const isSelected = idx === index
             return (
               <button
                 key={screen.id}
                 type="button"
-                role="tab"
-                aria-selected={isSelected}
+                aria-pressed={isSelected}
                 onClick={() => setIndex(idx)}
-                className={`rounded-full px-3 py-1 text-xs font-semibold transition ${
+                className={`rounded-md px-2.5 py-1.5 text-xs font-semibold transition ${
                   isSelected
-                    ? 'bg-cyan-300 text-slate-950 shadow-[0_0_16px_rgba(56,226,248,0.35)]'
-                    : 'border border-slate-800 bg-slate-900/80 text-slate-300 hover:border-slate-700 hover:text-white'
+                    ? 'bg-[#66e5e5] text-[#102124]'
+                    : 'text-slate-400 hover:bg-white/5 hover:text-white'
                 }`}
               >
                 {screen.label}
@@ -49,68 +56,28 @@ export function BigScreenPreview({ onOpenLightbox }: BigScreenPreviewProps) {
           })}
         </div>
 
-        {onOpenLightbox && (
-          <button
-            type="button"
-            onClick={() => onOpenLightbox(active)}
-            className="inline-flex items-center gap-1 rounded-full border border-slate-700/80 bg-slate-900/90 px-2.5 py-1 text-xs font-medium text-slate-300 transition hover:border-cyan-400/60 hover:text-white"
-            aria-label={`Expand ${active.title}`}
-          >
-            <Expand className="h-3 w-3 text-cyan-300" />
-            Zoom
-          </button>
-        )}
-      </div>
-
-      {/* TV / Monitor Bezel */}
-      <div className="relative rounded-2xl border border-slate-700/80 bg-gradient-to-b from-slate-800/80 via-slate-900/95 to-slate-950 p-2 shadow-[0_24px_80px_rgba(0,0,0,0.75)]">
-        <div className="group relative overflow-hidden rounded-xl border border-slate-800 bg-[#050b16]">
-          <img
-            src={active.src}
-            alt={`Open Stream — ${active.title}`}
-            className="aspect-video w-full object-cover object-top transition duration-300"
-          />
-
-          {/* Subtle bottom caption bar */}
-          <div className="flex items-center justify-between gap-3 border-t border-slate-800/80 bg-[#060d1a]/95 px-3.5 py-2.5">
-            <div className="min-w-0">
-              <div className="truncate text-xs font-bold text-white">{active.title}</div>
-              <div className="truncate text-[11px] text-slate-400">{active.caption}</div>
-            </div>
-            <span className="shrink-0 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-2.5 py-0.5 text-[10px] font-semibold text-cyan-200">
-              {index + 1} / {HERO_SCREENS.length}
-            </span>
-          </div>
-        </div>
-      </div>
-
-      {/* Controller Footer Controls */}
-      <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 px-1 text-xs text-slate-400">
-        <div className="inline-flex items-center gap-1.5">
-          <Gamepad2 className="h-4 w-4 text-cyan-300" />
-          <span>Actual Open Stream app screens</span>
-        </div>
-
         <div className="flex items-center gap-1.5">
           <button
             type="button"
             onClick={() => step(-1)}
             aria-label="Previous screenshot"
-            className="inline-flex items-center gap-1 rounded-md border border-slate-700/80 bg-slate-900/90 px-2.5 py-1 text-xs font-medium text-slate-200 transition hover:border-cyan-400/60 hover:text-white"
+            className="grid h-8 w-8 place-items-center rounded-md border border-[#34474d] text-slate-300 transition hover:border-[#66e5e5] hover:text-white"
           >
             <ChevronLeft className="h-3.5 w-3.5" />
-            Prev
           </button>
           <button
             type="button"
             onClick={() => step(1)}
             aria-label="Next screenshot"
-            className="inline-flex items-center gap-1 rounded-md border border-slate-700/80 bg-slate-900/90 px-2.5 py-1 text-xs font-medium text-slate-200 transition hover:border-cyan-400/60 hover:text-white"
+            className="grid h-8 w-8 place-items-center rounded-md border border-[#34474d] text-slate-300 transition hover:border-[#66e5e5] hover:text-white"
           >
-            Next
             <ChevronRight className="h-3.5 w-3.5" />
           </button>
         </div>
+      </div>
+      <div className="flex items-center gap-2 border-t border-[#26373e] px-2 pt-3 pb-1 text-xs text-slate-400">
+        <Gamepad2 className="h-4 w-4 shrink-0 text-[#66e5e5]" />
+        <span>{active.title} · {active.caption}</span>
       </div>
     </div>
   )
