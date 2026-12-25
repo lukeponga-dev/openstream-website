@@ -9,7 +9,7 @@ import { BigScreenPreview } from './components/BigScreenPreview'
 import { ExperienceShowcase } from './components/ExperienceShowcase'
 import { ScreenshotGallery } from './components/ScreenshotGallery'
 import type { AppScreenshot } from './data/screenshots'
-import { MICROSOFT_STORE_URL } from './data/store'
+import { MICROSOFT_STORE_URL, XBOX_GUIDE_URL } from './data/store'
 import { Analytics } from '@vercel/analytics/react'
 
 const DOCS_URL = 'https://github.com/lukeponga-dev/Open-Stream/wiki'
@@ -19,7 +19,11 @@ const SUPPORT_EMAIL = 'contact@kiwicloud.onmicrosoft.com'
 const FAQS = [
   {
     q: 'Do I need a separate Open Stream account?',
-    a: 'You can sign in with your existing Stremio account to sync your configured add-ons. If you need a Stremio account, the app’s sign-up option opens Stremio’s registration website.',
+    a: 'You can sign in with your existing Stremio account to sync supported add-ons and library information. If you need a Stremio account, the app’s sign-up option opens Stremio’s registration website.',
+  },
+  {
+    q: 'Can I switch Stremio profiles or resume a title?',
+    a: 'Supported profiles can be selected in Profile, with a PIN when required. Open Stream imports supported Stremio resume positions and saves newer playback progress locally for each profile. It does not yet upload local playback progress back to Stremio. Live profile switching and complete account synchronisation still need wider device testing.',
   },
   {
     q: 'Why can’t I find a stream for a title?',
@@ -27,7 +31,7 @@ const FAQS = [
   },
   {
     q: 'The playback server cannot connect. What should I do?',
-    a: 'Open Settings > Playback server. If you use a remote server, check that your device can reach its address, then select Use remote server to validate the connection. The default server may require access to a private network; Xbox does not automatically test it at launch. A supported direct HTTP(S) source does not need the torrent server.',
+    a: 'Open Settings > Playback server. If you use a remote server, check that your device can reach its address, then select Use remote server to validate the connection. The default Kiwi Cloud server is a best-effort public service with limited bandwidth and no uptime guarantee; Xbox does not automatically test it at launch. You can configure your own trusted server or select Play on this device. A supported direct HTTP(S) source does not need the torrent server.',
   },
   {
     q: 'Why does a stream buffer and then fail?',
@@ -42,6 +46,10 @@ const FAQS = [
     a: 'No. Open Stream is published by Kiwi Cloud in New Zealand, independently developed, and is not affiliated with or endorsed by Stremio.',
   },
   {
+    q: 'What if Open Stream is not available in the Microsoft Store?',
+    a: 'Check the listing for availability in your region and on your device. On Xbox, search for Open Stream by Kiwi Cloud directly in the Microsoft Store. If the listing is unavailable, consult the project documentation for current installation options rather than installing an unsupported package.',
+  },
+  {
     q: 'Which devices and controls are supported?',
     a: 'Open Stream is built for Windows and Xbox with a 10-foot interface designed around controller D-pad focus navigation, keyboard input, and optional Windows speech recognition for voice search.',
   },
@@ -49,20 +57,20 @@ const FAQS = [
 
 const FEATURES = [
   { icon: Gamepad2, title: 'Controller-first', body: 'Move through content with your D-pad, spatial focus highlights and familiar controls.' },
-  { icon: Clock, title: 'Continue watching', body: 'Saved playback progress lets you pick up where you left off.' },
+  { icon: Clock, title: 'Continue watching', body: 'Resume with supported imported Stremio positions and profile-specific local playback progress.' },
   { icon: Mic, title: 'Optional voice search', body: 'Find titles with built-in Windows speech recognition when enabled.' },
-  { icon: Lock, title: 'Secure sign-in', body: 'Credentials use Windows Credential Locker where available. Preferences stay on your device.' },
+  { icon: Lock, title: 'Account & profiles', body: 'Sync supported account information, select a profile when available and protect session credentials with Windows Credential Locker.' },
 ]
 
 const SETUP_STEPS = [
-  { title: 'Install Open Stream', body: 'Open the Microsoft Store listing on Windows or Xbox, check availability and install on a supported device.', icon: Monitor },
-  { title: 'Connect your providers', body: 'Open Profile to sync add-ons with your Stremio account or configure compatible providers manually.', icon: Plug },
+  { title: 'Install Open Stream', body: 'Open Microsoft Store on Windows or Xbox, search for Open Stream by Kiwi Cloud, then install if your device is supported and the app is available.', icon: Monitor },
+  { title: 'Connect your providers', body: 'Open Profile to sign in with Stremio and sync supported add-ons and library information, or configure compatible providers manually.', icon: Plug },
   { title: 'Find a title and play', body: 'Browse your catalogues, choose a title or episode, then select an available authorised stream.', icon: Play },
 ]
 
 const PLAYBACK_OPTIONS = [
   { icon: Play, title: 'Direct media', body: 'Open a compatible HTTP(S) media source directly in the native player.' },
-  { icon: Server, title: 'Remote server', body: 'Test and activate a trusted compatible playback service reachable from your device.' },
+  { icon: Server, title: 'Remote server', body: 'Test and activate a trusted compatible playback service reachable from your device. The default Kiwi Cloud service is best-effort; your own server is also supported.' },
   { icon: Monitor, title: 'On-device mode', body: 'Use the embedded engine for authorised torrent media where supported by your app version and hardware.' },
 ]
 
@@ -114,7 +122,7 @@ export function App() {
                 <StoreButton />
                 <a href="#setup" className="secondary-button">Installation guide <ArrowDown size={16} aria-hidden="true" /></a>
               </div>
-              <p className="hero-note">Independent media client. Video content is supplied by the providers you configure.</p>
+              <p className="hero-note">Independent media client. Check Store availability for your device. Video content is supplied by the providers you configure.</p>
             </div>
             <div className="hero-preview">
               <div className="hero-ambient" aria-hidden="true" />
@@ -122,7 +130,7 @@ export function App() {
             </div>
           </div>
           <div className="site-container hero-bottom">
-            <div><span className="status-dot" /> Built for the living room</div>
+            <div><span className="status-dot" /> Streams. One Place.</div>
             <a href="#features">Explore Open Stream <ArrowDown size={15} aria-hidden="true" /></a>
           </div>
         </section>
@@ -147,7 +155,7 @@ export function App() {
                 <div className="feature-visual-text">
                   <Plug className="feature-icon" aria-hidden="true" />
                   <h3>Bring your add-ons.</h3>
-                  <p>Sync configured add-ons with your Stremio account or import compatible providers manually.</p>
+                  <p>Sync supported add-ons and library information with your Stremio account, or import compatible providers manually.</p>
                 </div>
                 <img src="/images/screen-addons.jpg" alt="Open Stream add-on manager" loading="lazy" />
               </article>
@@ -176,6 +184,8 @@ export function App() {
                 <h2>Ready when<br /> you are.</h2>
                 <p>Get Open Stream by Kiwi Cloud from the Microsoft Store. Check the listing for device support and availability before installing.</p>
                 <StoreButton label="View on Microsoft Store" />
+                {/* The dedicated Xbox guide uses the same canonical Store destination. */}
+                <a href={XBOX_GUIDE_URL} className="text-link mt-4">Xbox installation guide <ExternalLink size={15} aria-hidden="true" /></a>
               </div>
               <ol className="setup-steps">
                 {SETUP_STEPS.map(({ title, body, icon: Icon }, index) => (
@@ -212,7 +222,7 @@ export function App() {
             <aside className="verification-note">
               <div>
                 <h3>Project verification status</h3>
-                <p>The app repository reports a passing Windows x64 compile check and managed regression checks on 20 December 2026. Physical Xbox playback and current Microsoft Store certification still require verification. Screenshots show the app interface and playback depends on provider and format support.</p>
+                <p>The project records six passing regression harnesses on 22 December 2026. The owner subsequently confirmed physical Xbox playback, live audio and subtitle compatibility, and signed Release Native AOT package testing. These results do not establish full compatibility; the latest release candidate and Microsoft Store certification and availability still need confirmation.</p>
               </div>
               <a href="https://github.com/lukeponga-dev/Open-Stream/blob/master/docs/wiki/testing.md" className="text-link">Read the verification record <ExternalLink size={15} aria-hidden="true" /></a>
             </aside>
@@ -233,6 +243,7 @@ export function App() {
               <div className="support-links">
                 <a href={DOCS_URL} className="text-link">Documentation <ExternalLink size={15} aria-hidden="true" /></a>
                 <a href={TROUBLESHOOTING_URL} className="text-link">Troubleshooting guide <ExternalLink size={15} aria-hidden="true" /></a>
+                <a href={XBOX_GUIDE_URL} className="text-link">Xbox guide <ExternalLink size={15} aria-hidden="true" /></a>
               </div>
             </div>
             <div className="faq-list">

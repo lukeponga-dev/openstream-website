@@ -66,7 +66,7 @@ export function Navbar({ currentPage = 'home' }: NavbarProps) {
             href={MICROSOFT_STORE_URL}
             className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#66e5e5] px-4 py-2.5 text-sm font-bold text-[#102124] transition hover:bg-cyan-200 no-underline"
           >
-            Get the app
+            Microsoft Store
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
           </a>
         </div>
@@ -106,7 +106,7 @@ export function Navbar({ currentPage = 'home' }: NavbarProps) {
               onClick={() => setMobileOpen(false)}
               className="mt-1 inline-flex items-center justify-center rounded-lg bg-[#66e5e5] px-4 py-2.5 text-sm font-bold text-[#102124] no-underline"
             >
-              Get the app
+              Microsoft Store
             </a>
           </nav>
         </div>

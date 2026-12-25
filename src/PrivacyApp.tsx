@@ -6,6 +6,7 @@ const SECTIONS = [
   { id: 'information-we-process', label: 'Information we process' },
   { id: 'authentication', label: 'Authentication' },
   { id: 'purposes', label: 'Purposes' },
+  { id: 'default-streaming-server', label: 'Default streaming server' },
   { id: 'third-party-services', label: 'Third-party services' },
   { id: 'voice-search', label: 'Voice search' },
   { id: 'storage-and-security', label: 'Storage and security' },
@@ -33,8 +34,8 @@ export function PrivacyApp() {
             </h1>
             <p className="mt-3 text-sm text-slate-300">
               Effective date{' '}
-              <time dateTime="2026-12-09" className="font-semibold text-white">
-                9 December 2026
+              <time dateTime="2026-12-25" className="font-semibold text-white">
+                25 December 2026
               </time>
             </p>
           </div>
@@ -73,7 +74,7 @@ export function PrivacyApp() {
             <section id="authentication" className="scroll-mt-24 border-t border-slate-800 pt-7">
               <h2 className="text-xl font-bold text-white sm:text-2xl">Authentication</h2>
               <p className="mt-2.5 max-w-prose text-sm leading-relaxed text-slate-300 sm:text-base">
-                Email and password credentials are transmitted to Stremio for authentication. Returned session credentials are stored using Windows Credential Locker where available. Facebook authentication and account registration use external Stremio web pages. Facebook passwords are not entered directly into Open Stream. Stremio and Facebook govern their own account processing.
+                Email and password credentials are transmitted to Stremio for authentication. Profile PINs are transmitted only to Stremio for profile authentication and are not stored by Open Stream. Returned active-profile and main-account session credentials are stored using Windows Credential Locker where available. Facebook authentication and account registration use external Stremio web pages. Facebook passwords are not entered directly into Open Stream. Stremio and Facebook govern their own account processing.
               </p>
             </section>
 
@@ -81,6 +82,14 @@ export function PrivacyApp() {
               <h2 className="text-xl font-bold text-white sm:text-2xl">Purposes</h2>
               <p className="mt-2.5 max-w-prose text-sm leading-relaxed text-slate-300 sm:text-base">
                 Information is used for authentication, session restoration, add-on synchronisation, content discovery, search, playback, viewing progress, preferences, troubleshooting and support.
+              </p>
+            </section>
+
+            {/* Mirrors the default-server disclosure in the app repository's privacy policy. */}
+            <section id="default-streaming-server" className="scroll-mt-24 border-t border-slate-800 pt-7">
+              <h2 className="text-xl font-bold text-white sm:text-2xl">Default streaming server</h2>
+              <p className="mt-2.5 max-w-prose text-sm leading-relaxed text-slate-300 sm:text-base">
+                Fresh installations are configured to use a public streaming server operated by Kiwi Cloud for remote torrent playback. When this server is used, it receives your IP address, the torrent info hashes and file selections you request, and connection information necessary to prepare and deliver the stream; torrent peers also see the server's address. The server is a small self-hosted machine provided free on a best-effort basis, with limited bandwidth and no availability guarantee. You can avoid it entirely by choosing on-device playback or configuring your own streaming server in Settings, in which case Kiwi Cloud's server receives nothing.
               </p>
             </section>
 
@@ -101,7 +110,7 @@ export function PrivacyApp() {
             <section id="storage-and-security" className="scroll-mt-24 border-t border-slate-800 pt-7">
               <h2 className="text-xl font-bold text-white sm:text-2xl">Storage and security</h2>
               <p className="mt-2.5 max-w-prose text-sm leading-relaxed text-slate-300 sm:text-base">
-                Preferences, cached profile information, viewing progress and diagnostics may be stored locally. Supported operating system credential storage is used for session credentials where available. Kiwi Cloud aims to apply reasonable safeguards; no storage or transmission method guarantees absolute security.
+                Preferences, cached profile information, viewing progress and diagnostics may be stored locally. Signed-in account sync downloads Stremio resume positions into a profile-specific local cache; Open Stream does not yet upload device playback progress to Stremio. Supported operating system credential storage is used for session credentials where available. Kiwi Cloud aims to apply reasonable safeguards; no storage or transmission method guarantees absolute security.
               </p>
             </section>
 
