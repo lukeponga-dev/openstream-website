@@ -9,7 +9,7 @@ import { BigScreenPreview } from './components/BigScreenPreview'
 import { ExperienceShowcase } from './components/ExperienceShowcase'
 import { ScreenshotGallery } from './components/ScreenshotGallery'
 import type { AppScreenshot } from './data/screenshots'
-import { MICROSOFT_STORE_URL, XBOX_GUIDE_URL } from './data/store'
+import { MICROSOFT_STORE_URL } from './data/store'
 import { Analytics } from '@vercel/analytics/react'
 
 const DOCS_URL = 'https://github.com/lukeponga-dev/Open-Stream/wiki'
@@ -63,7 +63,7 @@ const FEATURES = [
 ]
 
 const SETUP_STEPS = [
-  { title: 'Install Open Stream', body: 'Open Microsoft Store on Windows or Xbox, search for Open Stream by Kiwi Cloud, then install if your device is supported and the app is available.', icon: Monitor },
+  { title: 'Install Open Stream', body: 'On Xbox, open Microsoft Store and search for Open Stream by Kiwi Cloud. On Windows, use the Store button above. Select Get or Install if the app is available for your device.', icon: Monitor },
   { title: 'Connect your providers', body: 'Open Profile to sign in with Stremio and sync supported add-ons and library information, or configure compatible providers manually.', icon: Plug },
   { title: 'Find a title and play', body: 'Browse your catalogues, choose a title or episode, then select an available authorised stream.', icon: Play },
 ]
@@ -184,8 +184,6 @@ export function App() {
                 <h2>Ready when<br /> you are.</h2>
                 <p>Get Open Stream by Kiwi Cloud from the Microsoft Store. Check the listing for device support and availability before installing.</p>
                 <StoreButton label="View on Microsoft Store" />
-                {/* The dedicated Xbox guide uses the same canonical Store destination. */}
-                <a href={XBOX_GUIDE_URL} className="text-link mt-4">Xbox installation guide <ExternalLink size={15} aria-hidden="true" /></a>
               </div>
               <ol className="setup-steps">
                 {SETUP_STEPS.map(({ title, body, icon: Icon }, index) => (
@@ -243,7 +241,7 @@ export function App() {
               <div className="support-links">
                 <a href={DOCS_URL} className="text-link">Documentation <ExternalLink size={15} aria-hidden="true" /></a>
                 <a href={TROUBLESHOOTING_URL} className="text-link">Troubleshooting guide <ExternalLink size={15} aria-hidden="true" /></a>
-                <a href={XBOX_GUIDE_URL} className="text-link">Xbox guide <ExternalLink size={15} aria-hidden="true" /></a>
+                <a href="#setup" className="text-link">Installation guide <ArrowDown size={15} aria-hidden="true" /></a>
               </div>
             </div>
             <div className="faq-list">

@@ -1,4 +1,4 @@
-import { XBOX_GUIDE_URL, MICROSOFT_STORE_URL } from '../data/store'
+import { MICROSOFT_STORE_URL } from '../data/store'
 
 interface FooterProps {
   currentPage?: 'home' | 'privacy'
@@ -40,12 +40,6 @@ export function Footer({ currentPage = 'home' }: FooterProps) {
             className="rounded-lg px-3 py-2 text-sm font-medium text-slate-300 transition hover:text-white no-underline"
           >
             Set up
-          </a>
-          <a
-            href={XBOX_GUIDE_URL}
-            className="rounded-lg px-3 py-2 text-sm font-medium text-slate-300 transition hover:text-white no-underline"
-          >
-            Xbox guide
           </a>
           <a
             href={MICROSOFT_STORE_URL}
