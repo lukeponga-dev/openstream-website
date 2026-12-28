@@ -49,10 +49,10 @@ export function ScreenshotGallery({ lightboxShot, onSelectShot }: ScreenshotGall
       <div className="mx-auto max-w-6xl px-5 sm:px-6">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div className="max-w-2xl">
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-cyan-300">
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-violet-300">
               Screenshots
             </p>
-            <h2 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            <h2 className="mt-3 text-3xl font-bold tracking-tight text-[var(--site-heading)] sm:text-4xl">
               Inside Open Stream
             </h2>
             <p className="mt-3 text-base leading-relaxed text-slate-300">
@@ -72,8 +72,8 @@ export function ScreenshotGallery({ lightboxShot, onSelectShot }: ScreenshotGall
                   onClick={() => setFilter(category)}
                   className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
                     active
-                      ? 'bg-[#66e5e5] text-[#102124]'
-                      : 'border border-[#34464b] bg-[#132025] text-slate-300 hover:border-[#60787c] hover:text-white'
+                      ? 'bg-[var(--site-accent)] text-[var(--site-on-accent)]'
+                      : 'border border-[var(--site-strong-border)] bg-[var(--site-surface)] text-slate-300 hover:border-[var(--site-hover-border)] hover:text-[var(--site-heading)]'
                   }`}
                 >
                   {category}
@@ -89,25 +89,25 @@ export function ScreenshotGallery({ lightboxShot, onSelectShot }: ScreenshotGall
               key={shot.id}
               type="button"
               onClick={() => onSelectShot(shot)}
-              className="group flex flex-col overflow-hidden rounded-xl border border-[#26343a] bg-[#10191d] text-left transition hover:border-[#66e5e5]/60 hover:bg-[#142328]"
+              className="group flex flex-col overflow-hidden rounded-xl border border-[var(--site-border)] bg-[var(--site-surface)] text-left transition hover:border-[var(--site-accent)]/60 hover:bg-[var(--site-hover)]"
             >
-              <div className="relative aspect-video w-full overflow-hidden border-b border-slate-800 bg-[#050b16]">
+              <div className="relative aspect-video w-full overflow-hidden border-b border-slate-800 bg-[var(--site-media)]">
                 <img
                   src={shot.src}
                   alt={`Open Stream — ${shot.title}`}
                   loading="lazy"
                   className="h-full w-full object-contain transition duration-300 group-hover:scale-[1.025]"
                 />
-                <span className="absolute right-3 bottom-3 inline-flex items-center gap-1 rounded-full border border-white/15 bg-slate-950/80 px-2.5 py-1 text-[11px] font-medium text-white opacity-0 backdrop-blur transition group-hover:opacity-100 group-focus-visible:opacity-100">
-                  <Expand className="h-3 w-3 text-cyan-300" />
+                <span className="absolute right-3 bottom-3 inline-flex items-center gap-1 rounded-full border border-white/15 bg-black/80 px-2.5 py-1 text-[11px] font-medium text-white opacity-0 backdrop-blur transition group-hover:opacity-100 group-focus-visible:opacity-100">
+                  <Expand className="h-3 w-3 text-violet-300" />
                   Inspect
                 </span>
               </div>
               <div className="p-4">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-cyan-300">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-violet-300">
                   {shot.category}
                 </span>
-                <h3 className="mt-1 text-base font-bold text-white">{shot.title}</h3>
+                <h3 className="mt-1 text-base font-bold text-[var(--site-heading)]">{shot.title}</h3>
                 <p className="mt-1 text-xs leading-relaxed text-slate-400">{shot.caption}</p>
               </div>
             </button>
@@ -121,31 +121,31 @@ export function ScreenshotGallery({ lightboxShot, onSelectShot }: ScreenshotGall
           role="dialog"
           aria-modal="true"
           aria-label={lightboxShot.title}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/90 p-4 backdrop-blur-md sm:p-6"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4 backdrop-blur-md sm:p-6"
           onClick={() => onSelectShot(null)}
         >
           <div
-            className="relative w-full max-w-5xl rounded-2xl border border-slate-700/80 bg-[#07111f] p-3 shadow-2xl sm:p-4"
+            className="relative w-full max-w-5xl rounded-2xl border border-slate-700/80 bg-[var(--site-frame)] p-3 shadow-2xl sm:p-4"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mb-3 flex items-center justify-between gap-4 px-1">
               <div>
-                <span className="text-[11px] font-bold uppercase tracking-wider text-cyan-300">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-violet-300">
                   {lightboxShot.category}
                 </span>
-                <h3 className="text-base font-bold text-white sm:text-lg">{lightboxShot.title}</h3>
+                <h3 className="text-base font-bold text-[var(--site-heading)] sm:text-lg">{lightboxShot.title}</h3>
               </div>
               <button
                 type="button"
                 onClick={() => onSelectShot(null)}
                 aria-label="Close image preview"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-700 bg-slate-900 text-slate-200 transition hover:border-cyan-400/60 hover:text-white"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-700 bg-slate-900 text-slate-200 transition hover:border-violet-400/60 hover:text-[var(--site-heading)]"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
 
-            <div className="overflow-hidden rounded-xl border border-slate-800 bg-[#050b16]">
+            <div className="overflow-hidden rounded-xl border border-slate-800 bg-[var(--site-media)]">
               <img
                 src={lightboxShot.src}
                 alt={`Open Stream — ${lightboxShot.title}`}
@@ -160,7 +160,7 @@ export function ScreenshotGallery({ lightboxShot, onSelectShot }: ScreenshotGall
                   type="button"
                   onClick={() => stepLightbox(-1)}
                   aria-label="Previous screenshot"
-                  className="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-semibold text-slate-200 transition hover:border-cyan-400/60 hover:text-white"
+                  className="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-semibold text-slate-200 transition hover:border-violet-400/60 hover:text-[var(--site-heading)]"
                 >
                   <ChevronLeft className="h-4 w-4" />
                   Prev
@@ -169,7 +169,7 @@ export function ScreenshotGallery({ lightboxShot, onSelectShot }: ScreenshotGall
                   type="button"
                   onClick={() => stepLightbox(1)}
                   aria-label="Next screenshot"
-                  className="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-semibold text-slate-200 transition hover:border-cyan-400/60 hover:text-white"
+                  className="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-semibold text-slate-200 transition hover:border-violet-400/60 hover:text-[var(--site-heading)]"
                 >
                   Next
                   <ChevronRight className="h-4 w-4" />

@@ -1,0 +1,81 @@
+/* Shared violet palette. System appearance selects matching surfaces and text. */
+@theme inline {
+  --font-sans: "DM Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-display: "Space Grotesk", "DM Sans", "Segoe UI", system-ui, sans-serif;
+  --color-slate-200: var(--site-text);
+  --color-slate-300: var(--site-muted);
+  --color-slate-400: var(--site-subtle);
+  --color-slate-700: var(--site-strong-border);
+  --color-slate-800: var(--site-hover);
+  --color-slate-900: var(--site-surface);
+  --color-violet-200: var(--site-accent-hover);
+  --color-violet-300: var(--site-accent);
+  --color-violet-400: var(--site-accent);
+}
+
+:root {
+  --font-sans: "DM Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-display: "Space Grotesk", "DM Sans", "Segoe UI", system-ui, sans-serif;
+  --site-canvas: #120d20;
+  --site-frame: #191128;
+  --site-media: #0d0916;
+  --site-surface: #201632;
+  --site-hover: #2b1e41;
+  --site-selected: #302047;
+  --site-border: #36264d;
+  --site-strong-border: #493361;
+  --site-frame-border: #51376e;
+  --site-hover-border: #735391;
+  --site-heading: #f7f1ff;
+  --site-text: #e9dcf8;
+  --site-muted: #cbb9df;
+  --site-subtle: #b19ac9;
+  --site-accent: #c4a0ff;
+  --site-accent-mid: #ab86f2;
+  --site-accent-hover: #dfcaff;
+  --site-on-accent: #241337;
+  --site-glow: #7844b84d;
+  --site-glow-soft: #7844b82b;
+  --site-glow-strong: #7844b870;
+  --site-accent-soft: #c4a0ff20;
+  --site-accent-shadow: #c4a0ff80;
+  --site-section: #1b132a;
+  --site-panel-tint: #251938;
+  --site-inset: #191127aa;
+  --site-gradient-start: #211632;
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --site-canvas: #f8f4ff;
+    --site-frame: #f0e8fc;
+    --site-media: #e6daf5;
+    --site-surface: #f2eafd;
+    --site-hover: #e8dbf8;
+    --site-selected: #e5d4fa;
+    --site-border: #ddcbed;
+    --site-strong-border: #cbb4e2;
+    --site-frame-border: #b69bd4;
+    --site-hover-border: #9675b9;
+    --site-heading: #28143f;
+    --site-text: #392250;
+    --site-muted: #52386d;
+    --site-subtle: #684b82;
+    --site-accent: #7040ae;
+    --site-accent-mid: #8052bb;
+    --site-accent-hover: #552790;
+    --site-on-accent: #ffffff;
+    --site-glow: #b68be94d;
+    --site-glow-soft: #b68be92b;
+    --site-glow-strong: #b68be970;
+    --site-accent-soft: #7040ae16;
+    --site-accent-shadow: #7040ae60;
+    --site-section: #f1e8fc;
+    --site-panel-tint: #eee2fa;
+    --site-inset: #e9dcf6aa;
+    --site-gradient-start: #eee2fa;
+    color-scheme: light;
+  }
+}
+

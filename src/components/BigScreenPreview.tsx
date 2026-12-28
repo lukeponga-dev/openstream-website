@@ -19,19 +19,19 @@ export function BigScreenPreview({ onOpenLightbox }: BigScreenPreviewProps) {
   }
 
   return (
-    <div className="relative rounded-2xl border border-[#496069] bg-[#0c1418] p-2.5 shadow-[0_32px_60px_#0008] sm:p-3">
+    <div className="relative rounded-2xl border border-[var(--site-frame-border)] bg-[var(--site-frame)] p-2.5 shadow-[0_32px_60px_#0008] sm:p-3">
       <div className="flex items-center justify-between gap-2 px-2 pb-3 pt-1">
         <div className="flex items-center gap-2 text-xs font-semibold text-slate-300">
-          <span className="h-2 w-2 rounded-full bg-[#66e5e5]" />
+          <span className="h-2 w-2 rounded-full bg-[var(--site-accent)]" />
           Open Stream preview
         </div>
         {onOpenLightbox && (
-          <button type="button" onClick={() => onOpenLightbox(active)} aria-label={`Expand ${active.title}`} className="inline-flex items-center gap-1.5 text-xs text-slate-400 transition hover:text-white">
+          <button type="button" onClick={() => onOpenLightbox(active)} aria-label={`Expand ${active.title}`} className="inline-flex items-center gap-1.5 text-xs text-slate-400 transition hover:text-[var(--site-heading)]">
             <Expand className="h-3.5 w-3.5" /> Full view
           </button>
         )}
       </div>
-      <div className="overflow-hidden rounded-lg border border-[#26373e] bg-[#101821]">
+      <div className="overflow-hidden rounded-lg border border-[var(--site-border)] bg-[var(--site-surface)]">
         <img src={active.src} alt={`Open Stream — ${active.title}`} className="aspect-video w-full object-contain" />
       </div>
       <div className="flex flex-wrap items-center justify-between gap-3 px-1 pb-1 pt-3">
@@ -46,8 +46,8 @@ export function BigScreenPreview({ onOpenLightbox }: BigScreenPreviewProps) {
                 onClick={() => setIndex(idx)}
                 className={`rounded-md px-2.5 py-1.5 text-xs font-semibold transition ${
                   isSelected
-                    ? 'bg-[#66e5e5] text-[#102124]'
-                    : 'text-slate-400 hover:bg-white/5 hover:text-white'
+                    ? 'bg-[var(--site-accent)] text-[var(--site-on-accent)]'
+                    : 'text-slate-400 hover:bg-slate-800/60 hover:text-[var(--site-heading)]'
                 }`}
               >
                 {screen.label}
@@ -61,7 +61,7 @@ export function BigScreenPreview({ onOpenLightbox }: BigScreenPreviewProps) {
             type="button"
             onClick={() => step(-1)}
             aria-label="Previous screenshot"
-            className="grid h-8 w-8 place-items-center rounded-md border border-[#34474d] text-slate-300 transition hover:border-[#66e5e5] hover:text-white"
+            className="grid h-8 w-8 place-items-center rounded-md border border-[var(--site-strong-border)] text-slate-300 transition hover:border-[var(--site-accent)] hover:text-[var(--site-heading)]"
           >
             <ChevronLeft className="h-3.5 w-3.5" />
           </button>
@@ -69,14 +69,14 @@ export function BigScreenPreview({ onOpenLightbox }: BigScreenPreviewProps) {
             type="button"
             onClick={() => step(1)}
             aria-label="Next screenshot"
-            className="grid h-8 w-8 place-items-center rounded-md border border-[#34474d] text-slate-300 transition hover:border-[#66e5e5] hover:text-white"
+            className="grid h-8 w-8 place-items-center rounded-md border border-[var(--site-strong-border)] text-slate-300 transition hover:border-[var(--site-accent)] hover:text-[var(--site-heading)]"
           >
             <ChevronRight className="h-3.5 w-3.5" />
           </button>
         </div>
       </div>
-      <div className="flex items-center gap-2 border-t border-[#26373e] px-2 pt-3 pb-1 text-xs text-slate-400">
-        <Gamepad2 className="h-4 w-4 shrink-0 text-[#66e5e5]" />
+      <div className="flex items-center gap-2 border-t border-[var(--site-border)] px-2 pt-3 pb-1 text-xs text-slate-400">
+        <Gamepad2 className="h-4 w-4 shrink-0 text-[var(--site-accent)]" />
         <span>{active.title} · {active.caption}</span>
       </div>
     </div>

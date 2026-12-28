@@ -8,7 +8,8 @@ The official marketing website and privacy policy for **Open Stream** — a cont
 - **Build Tool:** [Vite 7](https://vite.dev/) (multi-page build)
 - **Styling:** [Tailwind CSS v4](https://tailwindcss.com/) (`@tailwindcss/vite`)
 - **Icons:** [Lucide React](https://lucide.dev/)
-- **Package Manager:** [pnpm](https://pnpm.io/)
+- **Analytics:** [Vercel Analytics](https://vercel.com/analytics)
+- **Package Manager:** [npm](https://www.npmjs.com/)
 
 ## Features & Pages
 
@@ -24,7 +25,7 @@ The official marketing website and privacy policy for **Open Stream** — a cont
 ## Project Structure
 
 ```text
-openstream-website/
+openstream-site-update-20261226/
 ├── index.html                    # Main landing page entry
 ├── privacy/
 │   └── index.html                # Privacy policy page entry
@@ -37,6 +38,7 @@ openstream-website/
 │   ├── privacy.tsx               # Privacy page mount
 │   ├── PrivacyApp.tsx            # Privacy policy content
 │   ├── index.css                 # Tailwind CSS & custom theme styles
+│   ├── palette.css               # Color palette custom properties
 │   ├── components/
 │   │   ├── BigScreenPreview.tsx
 │   │   ├── ExperienceShowcase.tsx
@@ -44,9 +46,10 @@ openstream-website/
 │   │   ├── Navbar.tsx
 │   │   └── ScreenshotGallery.tsx
 │   └── data/
-│       └── screenshots.ts        # Screenshot metadata & categories
+│       ├── screenshots.ts        # Screenshot metadata & categories
+│       └── store.ts              # Store & app links/metadata
 ├── package.json
-├── pnpm-workspace.yaml
+├── package-lock.json
 ├── tsconfig.json
 └── vite.config.ts
 ```
@@ -56,12 +59,12 @@ openstream-website/
 ### Prerequisites
 
 - [Node.js](https://nodejs.org/) (LTS recommended)
-- [pnpm](https://pnpm.io/)
+- [npm](https://www.npmjs.com/)
 
 ### Installation
 
 ```bash
-pnpm install
+npm install
 ```
 
 ### Development
@@ -69,7 +72,7 @@ pnpm install
 Start the local Vite dev server:
 
 ```bash
-pnpm dev
+npm run dev
 ```
 
 ### Build & Preview
@@ -77,13 +80,13 @@ pnpm dev
 Type-check and build the multi-page production bundle (`dist/`):
 
 ```bash
-pnpm build
+npm run build
 ```
 
 Preview the production build locally:
 
 ```bash
-pnpm preview
+npm run preview
 ```
 
 ## Contact

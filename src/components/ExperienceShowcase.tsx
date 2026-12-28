@@ -66,13 +66,13 @@ export function ExperienceShowcase({ onOpenLightbox }: ExperienceShowcaseProps) 
     APP_SCREENSHOTS.find((s) => s.id === activeStep.screenshotId) ?? APP_SCREENSHOTS[0]
 
   return (
-    <section id="experience" className="border-y border-slate-800/80 bg-[#071020]/70 py-20 sm:py-24">
+    <section id="experience" className="border-y border-slate-800/80 bg-[var(--site-canvas)]/70 py-20 sm:py-24">
       <div className="mx-auto max-w-6xl px-5 sm:px-6">
         <div className="max-w-2xl">
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-cyan-300">
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-violet-300">
             The Experience
           </p>
-          <h2 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+          <h2 className="mt-3 text-3xl font-bold tracking-tight text-[var(--site-heading)] sm:text-4xl">
             From discovery to playback.
           </h2>
           <p className="mt-3 text-base leading-relaxed text-slate-300">
@@ -94,23 +94,23 @@ export function ExperienceShowcase({ onOpenLightbox }: ExperienceShowcaseProps) 
                   onClick={() => setActiveKey(step.key)}
                   className={`w-full rounded-2xl border p-5 text-left transition-all ${
                     isSelected
-                      ? 'border-[#66e5e5]/70 bg-[#17282d]'
-                      : 'border-[#34464b] bg-[#121d21] hover:border-[#60787c] hover:bg-[#18282c]'
+                      ? 'border-[var(--site-accent)]/70 bg-[var(--site-selected)]'
+                      : 'border-[var(--site-strong-border)] bg-[var(--site-surface)] hover:border-[var(--site-hover-border)] hover:bg-[var(--site-hover)]'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-3">
                     <span
                       className={`text-xs font-bold uppercase tracking-wider ${
-                        isSelected ? 'text-cyan-300' : 'text-slate-400'
+                        isSelected ? 'text-violet-300' : 'text-slate-400'
                       }`}
                     >
                       {step.badge}
                     </span>
                     {isSelected && (
-                      <span className="h-2 w-2 rounded-full bg-cyan-300 shadow-[0_0_8px_#38e2f8]" />
+                      <span className="h-2 w-2 rounded-full bg-violet-300 shadow-[0_0_8px_var(--site-accent)]" />
                     )}
                   </div>
-                  <h3 className="mt-1.5 text-lg font-bold text-white">{step.title}</h3>
+                  <h3 className="mt-1.5 text-lg font-bold text-[var(--site-heading)]">{step.title}</h3>
                   <p className="mt-1.5 text-sm leading-relaxed text-slate-300">
                     {step.description}
                   </p>
@@ -121,7 +121,7 @@ export function ExperienceShowcase({ onOpenLightbox }: ExperienceShowcaseProps) 
                           key={item}
                           className="flex items-center gap-2 text-xs font-medium text-slate-200"
                         >
-                          <CheckCircle2 className="h-4 w-4 shrink-0 text-cyan-300" />
+                          <CheckCircle2 className="h-4 w-4 shrink-0 text-violet-300" />
                           <span>{item}</span>
                         </li>
                       ))}
@@ -133,25 +133,25 @@ export function ExperienceShowcase({ onOpenLightbox }: ExperienceShowcaseProps) 
           </div>
 
           {/* Real App Screenshot Preview */}
-          <div className="relative rounded-2xl border border-[#3d565d] bg-[#0b1418] p-4 shadow-2xl sm:p-5">
+          <div className="relative rounded-2xl border border-[var(--site-frame-border)] bg-[var(--site-frame)] p-4 shadow-2xl sm:p-5">
             <div className="mb-3.5 flex items-center justify-between border-b border-slate-800 pb-3">
               <div className="flex items-center gap-2 text-xs font-semibold text-slate-300">
-                <Tv className="h-4 w-4 text-cyan-300" />
+                <Tv className="h-4 w-4 text-violet-300" />
                 <span>{activeStep.badge}</span>
               </div>
               {onOpenLightbox && (
                 <button
                   type="button"
                   onClick={() => onOpenLightbox(activeShot)}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-slate-700 bg-slate-800/80 px-3 py-1 text-[11px] font-medium text-slate-200 transition hover:border-cyan-400/60 hover:text-white"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-slate-700 bg-slate-800/80 px-3 py-1 text-[11px] font-medium text-slate-200 transition hover:border-violet-400/60 hover:text-[var(--site-heading)]"
                 >
-                  <Expand className="h-3 w-3 text-cyan-300" />
+                  <Expand className="h-3 w-3 text-violet-300" />
                   Full view
                 </button>
               )}
             </div>
 
-            <div className="overflow-hidden rounded-xl border border-slate-800 bg-[#050b16]">
+            <div className="overflow-hidden rounded-xl border border-slate-800 bg-[var(--site-media)]">
               <img
                 src={activeShot.src}
                 alt={`Open Stream — ${activeShot.title}`}
@@ -161,7 +161,7 @@ export function ExperienceShowcase({ onOpenLightbox }: ExperienceShowcaseProps) 
 
             <div className="mt-3 flex items-center justify-between gap-4 px-1">
               <div>
-                <div className="text-sm font-bold text-white">{activeShot.title}</div>
+                <div className="text-sm font-bold text-[var(--site-heading)]">{activeShot.title}</div>
                 <p className="text-xs text-slate-400">{activeShot.caption}</p>
               </div>
             </div>
