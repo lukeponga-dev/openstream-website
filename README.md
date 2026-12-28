@@ -25,7 +25,7 @@ The official marketing website and privacy policy for **Open Stream** — a cont
 ## Project Structure
 
 ```text
-openstream-site-update-20261226/
+openstream-website/
 ├── index.html                    # Main landing page entry
 ├── privacy/
 │   └── index.html                # Privacy policy page entry
@@ -48,6 +48,7 @@ openstream-site-update-20261226/
 │   └── data/
 │       ├── screenshots.ts        # Screenshot metadata & categories
 │       └── store.ts              # Store & app links/metadata
+├── CODE_OF_CONDUCT.md
 ├── package.json
 ├── package-lock.json
 ├── tsconfig.json
